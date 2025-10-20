@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eonix Style - Clothing Brand</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .clothes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .cloth-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .cloth-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .cloth-item h3 {
+            margin: 10px 0;
+        }
+        .cloth-item p {
+            margin: 5px 0;
+        }
+        input[type="text"] {
+            padding: 5px;
+            margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+        .social-links {
+            margin-top: 10px;
+        }
+        .social-links a {
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eonix Style</h1>
+        <nav>
+            <a onclick="showSection('home')">Home</a>
+            <a onclick="showSection('about')">About</a>
+            <a onclick="showSection('settings')">Settings</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <h2>Welcome to Eonix Style</h2>
+            <p>Discover our latest collection. Browse dresses, enter your size, and order directly via WhatsApp!</p>
+            <div class="clothes-grid">
+                <!-- Sample Cloth Items (Replace with actual images and data) -->
+                <div class="cloth-item">
+                    <img src="https://via.placeholder.com/250x200?text=Dress+1" alt="Dress 1">
+                    <h3>Casual Dress</h3>
+                    <p>Price: ₹1500 INR</p>
+                    <input type="text" placeholder="Enter your size (e.g., S, M, L)" id="size1">
+                    <button onclick="orderViaWhatsApp('Casual Dress', document.getElementById('size1').value)">Order on WhatsApp</button>
+                </div>
+                <div class="cloth-item">
+                    <img src="https://via.placeholder.com/250x200?text=Dress+2" alt="Dress 2">
+                    <h3>Formal Dress</h3>
+                    <p>Price: ₹2000 INR</p>
+                    <input type="text" placeholder="Enter your size (e.g., S, M, L)" id="size2">
+                    <button onclick="orderViaWhatsApp('Formal Dress', document.getElementById('size2').value)">Order on WhatsApp</button>
+                </div>
+                <div class="cloth-item">
+                    <img src="https://via.placeholder.com/250x200?text=Dress+3" alt="Dress 3">
+                    <h3>Party Dress</h3>
+                    <p>Price: ₹2500 INR</p>
+                    <input type="text" placeholder="Enter your size (e.g., S, M, L)" id="size3">
+                    <button onclick="orderViaWhatsApp('Party Dress', document.getElementById('size3').value)">Order on WhatsApp</button>
+                </div>
+                <!-- Add more items as needed -->
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="section">
+            <h2>About Eonix Style</h2>
+            <p>Eonix Style is a premium clothing brand offering trendy and comfortable dresses for every occasion. We focus on quality, style, and affordability. Our mission is to make fashion accessible to everyone.</p>
+            <p>Contact us at: 9995508731</p>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="section">
+            <h2>Settings</h2>
+            <p>Customize your experience:</p>
+            <label for="currency">Preferred Currency:</label>
+            <select id="currency">
+                <option value="INR">Indian Rupees (INR)</option>
+                <!-- Add more options if needed -->
+            </select>
+            <br><br>
+            <label for="notifications">Enable Notifications:</label>
+            <input type="checkbox" id="notifications">
+            <br><br>
+            <button onclick="saveSettings()">Save Settings</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Eonix Style. All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/eonixstyleofficial?igsh=MXcyZ3FkN3p1NTltag==" target="_blank">Instagram</a>
+            <a href="tel:9995508731">Call Us</a>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function orderViaWhatsApp(clothName, size) {
+            if (!size) {
+                alert('Please enter your size.');
+                return;
+            }
+            const message = `Hi, I want to order ${clothName} in size ${size}.`;
+            const whatsappUrl = `https://wa.me/9995508731?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function saveSettings() {
+            // Simple save (in a real app, this would save to server/localStorage)
+            alert('Settings saved!');
+        }
+    </script>
+</body>
+</html>
